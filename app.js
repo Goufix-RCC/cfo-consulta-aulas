@@ -29,6 +29,18 @@ const CLASS_NAMES = [
 ];
 const MAX_RESULTS = 200;
 
+async function getUsernameFromForum() {
+  try {
+    const r = await fetch("/forum", { cache: "no-store" });
+    const html = await r.text();
+    const regex = /_userdata\["username"\]\s*=\s*"([^"]+)"/;
+    const m = new RegExp(regex).exec(html);
+    return (m?.[1]) ? m[1] : null;
+  } catch {
+    return null;
+  }
+}
+
 const searchForm = document.querySelector('#search-form');
 const studentInput = document.querySelector('#student-input');
 const resultStatus = document.querySelector('#result-status');
@@ -36,6 +48,9 @@ const classesGrid = document.querySelector('#classes-grid');
 const studentAvatar = document.querySelector('#student-avatar');
 const evaluationsList = document.querySelector('#evaluations-list');
 const themeToggle = document.querySelector('#theme-toggle');
+const profileUsername = document.querySelector('#profile-username');
+const profileAvatar = document.querySelector('#profile-avatar');
+const pageLoading = document.querySelector('#page-loading');
 
 const app = initializeApp(firebaseConfig);
 const database = getFirestore(app);
@@ -61,6 +76,33 @@ function toggleTheme() {
 
   localStorage.setItem('cfo-theme', nextTheme);
   applyTheme(nextTheme);
+}
+
+function setProfileUsername(username) {
+  const displayName = username || 'Visitante';
+
+  profileUsername.textContent = displayName;
+  profileAvatar.src = `https://www.habbo.com.br/habbo-imaging/avatarimage?user=${encodeURIComponent(displayName)}&direction=3&head_direction=3&gesture=sml&size=m&headonly=1`;
+}
+
+function setUsernameLoading(isLoading) {
+  searchForm.querySelectorAll('input, button').forEach((control) => {
+    control.disabled = isLoading;
+  });
+  themeToggle.disabled = isLoading;
+  pageLoading.classList.toggle('hidden', !isLoading);
+}
+
+async function loadProfileUsername() {
+  setUsernameLoading(true);
+
+  try {
+    const username = await getUsernameFromForum();
+
+    setProfileUsername(username);
+  } finally {
+    setUsernameLoading(false);
+  }
 }
 
 function normalizeKey(value) {
@@ -252,3 +294,4 @@ themeToggle.addEventListener('click', toggleTheme);
 applyTheme(getInitialTheme());
 renderResults([]);
 renderEvaluations([]);
+loadProfileUsername();

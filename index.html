@@ -46,16 +46,22 @@
 
         <div class="profile-card" aria-label="Usuário atual">
           <span class="profile-copy">
-            <strong>GOUFIX</strong>
+            <strong id="profile-username">Visitante</strong>
             <small>MEMBRO</small>
           </span>
           <img
+            id="profile-avatar"
             class="profile-avatar"
-            src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=Goufix&direction=3&head_direction=3&gesture=sml&size=m&headonly=1"
+            src="https://www.habbo.com.br/habbo-imaging/avatarimage?user=Visitante&direction=3&head_direction=3&gesture=sml&size=m&headonly=1"
             alt="Avatar do usuário logado"
           />
         </div>
       </header>
+
+      <div id="page-loading" class="page-loading" role="status" aria-live="polite">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <strong>Carregando usuário...</strong>
+      </div>
 
       <main class="app-card">
         <section class="workspace">
