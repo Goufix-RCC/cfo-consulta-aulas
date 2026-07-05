@@ -218,29 +218,37 @@ function getResultClass(resultKey) {
 }
 
 function renderEvaluations(records) {
-  if (records.length === 0) {
-    evaluationsList.innerHTML = '<div class="assessment-card"><strong>Não encontrado.</strong><span>Nenhuma avaliação localizada para este aluno.</span></div>';
-    return;
-  }
+  const hasRecords = records.length > 0;
+  const content = records.length === 0
+    ? '<div class="empty-state">Nenhuma avaliação localizada para este aluno.</div>'
+    : records
+      .map((record) => {
+        const date = escapeHtml(formatDate(record.evaluationDate || record.date));
+        const evaluator = escapeHtml(record.evaluator);
+        const result = escapeHtml(record.result);
+        const resultClass = getResultClass(record.resultKey);
 
-  evaluationsList.innerHTML = records
-    .map((record) => {
-      const date = escapeHtml(formatDate(record.evaluationDate || record.date));
-      const evaluator = escapeHtml(record.evaluator);
-      const result = escapeHtml(record.result);
-      const resultClass = getResultClass(record.resultKey);
+        return `
+          <article class="evaluation-item ${resultClass}">
+            <div>
+              <time>${date}</time>
+              <span>Avaliador: <strong>${evaluator}</strong></span>
+            </div>
+            <strong class="evaluation-result">${result}</strong>
+          </article>
+        `;
+      })
+      .join('');
 
-      return `
-        <article class="evaluation-item ${resultClass}">
-          <div>
-            <time>${date}</time>
-            <span>Avaliador: <strong>${evaluator}</strong></span>
-          </div>
-          <strong class="evaluation-result">${result}</strong>
-        </article>
-      `;
-    })
-    .join('');
+  evaluationsList.innerHTML = `
+    <article class="evaluation-card">
+      <header>
+        <h3>Avaliação Final</h3>
+        <span class="evaluation-count">${records.length}</span>
+      </header>
+      ${hasRecords ? `<div class="evaluation-card-list">${content}</div>` : content}
+    </article>
+  `;
 }
 
 async function searchStudent(rawStudent) {

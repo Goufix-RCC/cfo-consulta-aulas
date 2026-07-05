@@ -285,6 +285,7 @@ body.theme-dark .page-loading {
 
 body.theme-dark .app-card,
 body.theme-dark .class-card,
+body.theme-dark .evaluation-card,
 body.theme-dark .assessment-card,
 body.theme-dark .notice-card {
   background: var(--paper);
@@ -295,6 +296,7 @@ body.theme-dark .hero-description {
 }
 
 body.theme-dark .class-card,
+body.theme-dark .evaluation-card,
 body.theme-dark .evaluation-item,
 body.theme-dark .assessment-card {
   border-color: var(--line);
@@ -341,6 +343,11 @@ body.theme-dark .status-pill {
 body.theme-dark .lesson-type.activity {
   color: #ffe6a1;
   background: #3a2c0d;
+}
+
+body.theme-dark .evaluation-count {
+  color: #d6f4f2;
+  background: #123d43;
 }
 
 body.theme-dark .evaluation-item.approved .evaluation-result {
@@ -753,6 +760,51 @@ body.theme-dark .class-list time {
   max-height: 430px;
   margin-bottom: 16px;
   overflow: auto;
+}
+
+.evaluation-card {
+  border: 1px solid #cddfd8;
+  border-radius: 22px;
+  background: #f4fbf8;
+  overflow: hidden;
+}
+
+.evaluation-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  color: white;
+  background: linear-gradient(135deg, #0f4b5c, var(--green-700));
+}
+
+.evaluation-card h3 {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.evaluation-count {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: #0f4b5c;
+  background: #c9eef0;
+  font-weight: 950;
+}
+
+.evaluation-card-list {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
 }
 
 .evaluation-item,
