@@ -1,0 +1,49 @@
+name: Deploy CDN assets
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      ASSET_BASE_URL: https://${{ secrets.CLOUDFLARE_PAGES_PROJECT_NAME }}.pages.dev
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build minified assets
+        run: |
+          mkdir -p dist
+          npx --yes terser@5.31.6 app.js --compress --mangle --module --output dist/app.min.js
+          npx --yes clean-css-cli@5.6.3 --output dist/styles.min.css styles.css
+          cp app.js dist/app.js
+          cp styles.css dist/styles.css
+          node <<'JS'
+          const { readFileSync, writeFileSync } = require('node:fs');
+
+          const assetBaseUrl = process.env.ASSET_BASE_URL;
+          const html = readFileSync('index.html', 'utf8')
+            .replace('href="./styles.css"', `href="${assetBaseUrl}/styles.min.css"`)
+            .replace('src="./app.js"', `src="${assetBaseUrl}/app.min.js"`);
+
+          writeFileSync('dist/index.html', html);
+          JS
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ secrets.CLOUDFLARE_PAGES_PROJECT_NAME }} --branch=${{ github.ref_name }}
