@@ -1,0 +1,7 @@
+/*.js
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.css
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate

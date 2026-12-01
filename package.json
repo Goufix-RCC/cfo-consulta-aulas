@@ -1,0 +1,19 @@
+{
+  "name": "cfo-system-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "yarn build && wrangler pages dev",
+    "deploy": "yarn build && wrangler pages deploy"
+  },
+  "devDependencies": {
+    "clean-css": "5.3.3",
+    "terser": "5.51.2",
+    "wrangler": "4.165.0"
+  }
+}

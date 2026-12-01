@@ -60,6 +60,8 @@ function applyTheme(theme) {
 
   document.body.classList.toggle('theme-dark', isDarkTheme);
   themeToggle.setAttribute('aria-pressed', String(isDarkTheme));
+  themeToggle.setAttribute('aria-label', isDarkTheme ? 'Ativar tema claro' : 'Ativar tema escuro');
+  themeToggle.title = isDarkTheme ? 'Ativar tema claro' : 'Ativar tema escuro';
   themeToggle.querySelector('span').textContent = isDarkTheme ? '☀' : '☾';
 }
 
@@ -178,13 +180,16 @@ function renderClassCard(className, records) {
       const typeBadge = type
         ? `<strong class="lesson-type ${typeKey === 'atividade' ? 'activity' : 'class'}">${escapeHtml(type)}</strong>`
         : '';
+      const statusBadge = status
+        ? `<strong class="lesson-status ${statusClass}">${escapeHtml(status)}</strong>`
+        : '';
       const commentsContent = comments ? `<p class="lesson-comments">${escapeHtml(comments)}</p>` : '';
 
       return `
-        <li class="${statusClass}">
+        <li class="${statusClass}"${comments ? ' tabindex="0"' : ''}>
           <div class="lesson-meta">
             <time>${date}</time>
-            <span class="lesson-badges">${typeBadge}</span>
+            <span class="lesson-badges">${typeBadge}${statusBadge}</span>
           </div>
           <span>Professor: <strong>${professor}</strong></span>
           ${commentsContent}
